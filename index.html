@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Punta de Plata | Eventos Exclusivos</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
+        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <section class="relative h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519167758481-83f540a2f658?q=80&w=2070')] bg-cover bg-center opacity-40"></div>
+        
+        <div class="relative z-10" data-aos="fade-up" data-aos-duration="1500">
+            <p class="text-gray-400 uppercase tracking-[0.4em] text-sm mb-4">Tulancingo, Hidalgo</p>
+            <h1 class="text-6xl md:text-8xl font-serif mb-8">Punta de Plata</h1>
+            <p class="text-xl text-gray-300 font-light italic mb-8">Donde la elegancia se hace eterna</p>
+            <a href="#reserva" class="bg-white text-black px-8 py-4 uppercase tracking-widest text-xs font-bold hover:bg-gray-300 transition">Cotizar Evento</a>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 bg-[#0a0a0a]">
+        <div class="max-w-6xl mx-auto text-center">
+            <h2 class="text-4xl md:text-5xl font-serif mb-16" data-aos="fade-up">Experiencias a la medida</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-10 border border-gray-800 hover:border-gray-400 transition duration-500" data-aos="fade-up" data-aos-delay="100">
+                    <h3 class="text-2xl font-serif mb-4">Bodas de Ensueño</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Banquetería a 4 tiempos, iluminación arquitectónica y pista de cristal.</p>
+                </div>
+                <div class="p-10 border border-gray-800 hover:border-gray-400 transition duration-500" data-aos="fade-up" data-aos-delay="200">
+                    <h3 class="text-2xl font-serif mb-4">XV Años</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Escenografía temática, mixología sin alcohol y DJ profesional.</p>
+                </div>
+                <div class="p-10 border border-gray-800 hover:border-gray-400 transition duration-500" data-aos="fade-up" data-aos-delay="300">
+                    <h3 class="text-2xl font-serif mb-4">Corporativos</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Pantallas gigantes, internet dedicado y servicio de coffee break.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reserva" class="py-32 px-6 bg-black">
+        <div class="max-w-2xl mx-auto border border-gray-800 p-10" data-aos="zoom-in">
+            <h2 class="text-3xl font-serif mb-2 text-center">Asegura tu fecha</h2>
+            <p class="text-gray-500 text-center mb-8 text-sm">Nuestro concierge te contactará en breve.</p>
+            
+            <form id="formularioReserva" class="space-y-6">
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Nombre</label>
+                    <input type="text" id="nombre" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-white">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Teléfono</label>
+                    <input type="tel" id="telefono" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-white">
+                </div>
+                <div>
+                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Fecha del Evento</label>
+                    <input type="date" id="fecha" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-white [color-scheme:dark]">
+                </div>
+                <button type="submit" class="w-full bg-white text-black py-4 uppercase tracking-widest text-sm font-bold hover:bg-gray-300 transition mt-4">
+                    Enviar Solicitud
+                </button>
+            </form>
+            <p id="mensajeExito" class="hidden text-green-400 text-center mt-4">¡Solicitud enviada a la base de datos con éxito!</p>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script>
+        // 1. Iniciar Animaciones
+        AOS.init();
+
+        // 2. Conectar a Base de Datos (Reemplaza con tus datos de Supabase luego)
+        const supabaseUrl = 'TU_URL_DE_SUPABASE';
+        const supabaseKey = 'TU_CLAVE_ANONIMA';
+        const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+
+        // 3. Lógica del Formulario
+        document.getElementById('formularioReserva').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Evita que la página recargue
+            
+            const nombre = document.getElementById('nombre').value;
+            const telefono = document.getElementById('telefono').value;
+            const fecha = document.getElementById('fecha').value;
+
+            // Enviar a la base de datos
+            const { data, error } = await supabase
+                .from('reservaciones')
+                .insert([{ nombre: nombre, telefono: telefono, fecha: fecha }]);
+
+            if (error) {
+                alert("Para que funcione al 100%, debes poner tus claves de Supabase en el código.");
+                console.log("Error:", error);
+            } else {
+                document.getElementById('mensajeExito').classList.remove('hidden');
+                document.getElementById('formularioReserva').reset();
+            }
+        });
+    </script>
+</body>
+</html>
