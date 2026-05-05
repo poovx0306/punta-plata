@@ -3,112 +3,226 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Punta de Plata | Eventos Exclusivos</title>
+    <title>Salón Punta de Plata | Exclusividad</title>
     
     <script src="https://cdn.tailwindcss.com"></script>
     
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
     
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
     
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
     <style>
-        body { font-family: 'Inter', sans-serif; background-color: #000; color: #fff; }
-        h1, h2, h3, .font-serif { font-family: 'Playfair Display', serif; }
+        :root {
+            --onyx: #0a0a0a;
+            --silver: #e5e7eb;
+        }
+        body { 
+            font-family: 'Montserrat', sans-serif; 
+            background-color: var(--onyx); 
+            color: var(--silver); 
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-serif { 
+            font-family: 'Cinzel', serif; 
+        }
+        /* Efecto de Cristal (Glassmorphism) */
+        .glass-panel {
+            background: rgba(25, 25, 25, 0.4);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        /* Botón de Plata */
+        .btn-silver {
+            background: linear-gradient(145deg, #ffffff, #a3a3a3);
+            color: #000;
+            transition: all 0.4s ease;
+        }
+        .btn-silver:hover {
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
     </style>
 </head>
 <body class="antialiased">
 
+    <nav class="fixed top-0 w-full z-50 glass-panel px-8 py-5 flex justify-between items-center transition-all duration-300" id="navbar">
+        <div class="font-serif text-2xl tracking-widest font-bold text-white shadow-text">PUNTA<span class="text-gray-500">DE</span>PLATA</div>
+        <a href="#contacto" class="border border-gray-400 px-6 py-2 rounded-full hover:bg-white hover:text-black transition duration-300 uppercase tracking-widest text-xs">Reservar</a>
+    </nav>
+
     <section class="relative h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden">
-        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1519167758481-83f540a2f658?q=80&w=2070')] bg-cover bg-center opacity-40"></div>
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519167758481-83f540a2f658?q=80&w=2070" class="w-full h-full object-cover opacity-40 hero-bg" alt="Fondo Salón">
+            <div class="absolute inset-0 bg-gradient-to-b from-transparent to-[#0a0a0a]"></div>
+        </div>
         
-        <div class="relative z-10" data-aos="fade-up" data-aos-duration="1500">
-            <p class="text-gray-400 uppercase tracking-[0.4em] text-sm mb-4">Tulancingo, Hidalgo</p>
-            <h1 class="text-6xl md:text-8xl font-serif mb-8">Punta de Plata</h1>
-            <p class="text-xl text-gray-300 font-light italic mb-8">Donde la elegancia se hace eterna</p>
-            <a href="#reserva" class="bg-white text-black px-8 py-4 uppercase tracking-widest text-xs font-bold hover:bg-gray-300 transition">Cotizar Evento</a>
+        <div class="relative z-10 hero-content flex flex-col items-center">
+            <div class="w-1px h-24 bg-gradient-to-b from-transparent to-gray-400 mb-8"></div>
+            <h1 class="text-5xl md:text-8xl font-serif mb-6 text-transparent bg-clip-text bg-gradient-to-r from-gray-200 via-white to-gray-400 font-bold tracking-tight">
+                El Arte de Celebrar
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 font-light tracking-widest uppercase mb-10">Tulancingo, Hidalgo</p>
+            <a href="#experiencias" class="btn-silver px-10 py-4 uppercase tracking-widest text-sm font-bold rounded-full">
+                Descubrir Espacios
+            </a>
         </div>
     </section>
 
-    <section class="py-32 px-6 bg-[#0a0a0a]">
-        <div class="max-w-6xl mx-auto text-center">
-            <h2 class="text-4xl md:text-5xl font-serif mb-16" data-aos="fade-up">Experiencias a la medida</h2>
+    <section id="experiencias" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20 section-title opacity-0 translate-y-10">
+                <h2 class="text-4xl md:text-5xl font-serif mb-4 text-white">Colección de Eventos</h2>
+                <div class="w-16 h-1 bg-gray-500 mx-auto"></div>
+            </div>
             
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div class="p-10 border border-gray-800 hover:border-gray-400 transition duration-500" data-aos="fade-up" data-aos-delay="100">
-                    <h3 class="text-2xl font-serif mb-4">Bodas de Ensueño</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Banquetería a 4 tiempos, iluminación arquitectónica y pista de cristal.</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <div class="glass-panel p-10 rounded-2xl service-card opacity-0 translate-y-10 hover:border-gray-300 transition-all duration-500 cursor-pointer group">
+                    <h3 class="text-2xl font-serif mb-4 text-white group-hover:scale-105 transition-transform origin-left">Bodas de Autor</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Diseñamos el día más importante de tu vida con mobiliario premium, iluminación arquitectónica y un banquete inigualable.</p>
                 </div>
-                <div class="p-10 border border-gray-800 hover:border-gray-400 transition duration-500" data-aos="fade-up" data-aos-delay="200">
-                    <h3 class="text-2xl font-serif mb-4">XV Años</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Escenografía temática, mixología sin alcohol y DJ profesional.</p>
+                <div class="glass-panel p-10 rounded-2xl service-card opacity-0 translate-y-10 hover:border-gray-300 transition-all duration-500 cursor-pointer group">
+                    <h3 class="text-2xl font-serif mb-4 text-white group-hover:scale-105 transition-transform origin-left">XV Años Diamante</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Una noche mágica con escenografía de primer nivel, pista iluminada, cabina de fotos y DJ profesional para tus invitados.</p>
                 </div>
-                <div class="p-10 border border-gray-800 hover:border-gray-400 transition duration-500" data-aos="fade-up" data-aos-delay="300">
-                    <h3 class="text-2xl font-serif mb-4">Corporativos</h3>
-                    <p class="text-gray-400 text-sm leading-relaxed">Pantallas gigantes, internet dedicado y servicio de coffee break.</p>
+                <div class="glass-panel p-10 rounded-2xl service-card opacity-0 translate-y-10 hover:border-gray-300 transition-all duration-500 cursor-pointer group">
+                    <h3 class="text-2xl font-serif mb-4 text-white group-hover:scale-105 transition-transform origin-left">Galas Corporativas</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">Proyecta la mejor imagen de tu empresa con nuestras pantallas gigantes, sonido acústico perfecto y servicio de catering.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <section id="reserva" class="py-32 px-6 bg-black">
-        <div class="max-w-2xl mx-auto border border-gray-800 p-10" data-aos="zoom-in">
-            <h2 class="text-3xl font-serif mb-2 text-center">Asegura tu fecha</h2>
-            <p class="text-gray-500 text-center mb-8 text-sm">Nuestro concierge te contactará en breve.</p>
+    <section id="contacto" class="py-32 px-6 relative bg-black">
+        <div class="absolute inset-0 bg-[url('https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?q=80')] bg-cover bg-center opacity-10"></div>
+        
+        <div class="max-w-4xl mx-auto glass-panel p-8 md:p-14 rounded-3xl relative z-10 form-container opacity-0">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-serif text-white mb-4">Asegura tu Fecha</h2>
+                <p class="text-gray-400 font-light">Conéctate con nuestro concierge y cotiza tu evento.</p>
+            </div>
             
-            <form id="formularioReserva" class="space-y-6">
-                <div>
-                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Nombre</label>
-                    <input type="text" id="nombre" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-white">
+            <form id="reservaForm" class="space-y-8">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="relative">
+                        <input type="text" id="nombre" required class="w-full bg-transparent border-b-2 border-gray-700 text-white py-2 focus:outline-none focus:border-white transition-colors peer" placeholder=" ">
+                        <label class="absolute left-0 top-2 text-gray-500 cursor-text peer-focus:text-xs peer-focus:-top-4 peer-focus:text-white transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 uppercase tracking-widest text-xs">Nombre Completo</label>
+                    </div>
+                    <div class="relative">
+                        <input type="tel" id="telefono" required class="w-full bg-transparent border-b-2 border-gray-700 text-white py-2 focus:outline-none focus:border-white transition-colors peer" placeholder=" ">
+                        <label class="absolute left-0 top-2 text-gray-500 cursor-text peer-focus:text-xs peer-focus:-top-4 peer-focus:text-white transition-all peer-placeholder-shown:text-base peer-placeholder-shown:top-2 uppercase tracking-widest text-xs">Teléfono / WhatsApp</label>
+                    </div>
                 </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Teléfono</label>
-                    <input type="tel" id="telefono" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-white">
+                <div class="relative">
+                    <label class="block uppercase tracking-widest text-xs text-gray-500 mb-2">Fecha del Evento</label>
+                    <input type="date" id="fecha" required class="w-full bg-transparent border-b-2 border-gray-700 text-white py-2 focus:outline-none focus:border-white transition-colors [color-scheme:dark]">
                 </div>
-                <div>
-                    <label class="block text-xs uppercase tracking-widest text-gray-500 mb-2">Fecha del Evento</label>
-                    <input type="date" id="fecha" required class="w-full bg-transparent border-b border-gray-700 text-white py-2 focus:outline-none focus:border-white [color-scheme:dark]">
-                </div>
-                <button type="submit" class="w-full bg-white text-black py-4 uppercase tracking-widest text-sm font-bold hover:bg-gray-300 transition mt-4">
-                    Enviar Solicitud
+                
+                <button type="submit" class="w-full btn-silver py-5 uppercase tracking-[0.2em] text-sm font-bold rounded-lg mt-8">
+                    Procesar Reserva en Base de Datos
                 </button>
             </form>
-            <p id="mensajeExito" class="hidden text-green-400 text-center mt-4">¡Solicitud enviada a la base de datos con éxito!</p>
+            
+            <div class="mt-8 text-center border-t border-gray-800 pt-8">
+                <p class="text-xs text-gray-500 mb-4 uppercase tracking-widest">Panel de Administración (Demo)</p>
+                <button onclick="verBaseDeDatos()" class="text-sm text-white underline hover:text-gray-300">Ver Registros Guardados</button>
+            </div>
         </div>
     </section>
 
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <footer class="py-10 bg-[#050505] text-center border-t border-gray-900">
+        <h2 class="font-serif text-2xl text-white mb-2">PUNTA DE PLATA</h2>
+        <p class="text-xs text-gray-600 uppercase tracking-widest">Desarrollado por Luis Angel</p>
+    </footer>
 
     <script>
-        // 1. Iniciar Animaciones
-        AOS.init();
+        // 1. ANIMACIONES DE ALTA GAMA (GSAP)
+        gsap.registerPlugin(ScrollTrigger);
 
-        // 2. Conectar a Base de Datos (Reemplaza con tus datos de Supabase luego)
-        const supabaseUrl = 'TU_URL_DE_SUPABASE';
-        const supabaseKey = 'TU_CLAVE_ANONIMA';
-        const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+        // Animación de entrada (Hero)
+        gsap.from(".hero-bg", { scale: 1.2, duration: 4, ease: "power2.out" });
+        gsap.from(".hero-content", { y: 50, opacity: 0, duration: 1.5, delay: 0.5, ease: "power3.out" });
 
-        // 3. Lógica del Formulario
-        document.getElementById('formularioReserva').addEventListener('submit', async function(e) {
-            e.preventDefault(); // Evita que la página recargue
-            
-            const nombre = document.getElementById('nombre').value;
-            const telefono = document.getElementById('telefono').value;
-            const fecha = document.getElementById('fecha').value;
-
-            // Enviar a la base de datos
-            const { data, error } = await supabase
-                .from('reservaciones')
-                .insert([{ nombre: nombre, telefono: telefono, fecha: fecha }]);
-
-            if (error) {
-                alert("Para que funcione al 100%, debes poner tus claves de Supabase en el código.");
-                console.log("Error:", error);
-            } else {
-                document.getElementById('mensajeExito').classList.remove('hidden');
-                document.getElementById('formularioReserva').reset();
-            }
+        // Animación al hacer Scroll (Servicios)
+        gsap.to(".section-title", {
+            scrollTrigger: { trigger: "#experiencias", start: "top 80%" },
+            y: 0, opacity: 1, duration: 1
         });
+        
+        gsap.to(".service-card", {
+            scrollTrigger: { trigger: "#experiencias", start: "top 70%" },
+            y: 0, opacity: 1, duration: 0.8, stagger: 0.2
+        });
+
+        // Animación Formulario
+        gsap.to(".form-container", {
+            scrollTrigger: { trigger: "#contacto", start: "top 75%" },
+            opacity: 1, y: -20, duration: 1, ease: "power3.out"
+        });
+
+        // 2. LÓGICA DE LA BASE DE DATOS (Manejada con LocalStorage para la Demo)
+        document.getElementById('reservaForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita que la página recargue
+
+            // Obtenemos los datos
+            const nuevoRegistro = {
+                id: Date.now(),
+                nombre: document.getElementById('nombre').value,
+                telefono: document.getElementById('telefono').value,
+                fecha: document.getElementById('fecha').value,
+                fechaRegistro: new Date().toLocaleString()
+            };
+
+            // Guardamos en la base de datos local
+            let bd = JSON.parse(localStorage.getItem('PuntaDePlata_BD')) || [];
+            bd.push(nuevoRegistro);
+            localStorage.setItem('PuntaDePlata_BD', JSON.stringify(bd));
+
+            // Alerta Elegante de Éxito
+            Swal.fire({
+                title: '¡Reserva Registrada!',
+                text: 'Tus datos han sido guardados en la base de datos exitosamente.',
+                icon: 'success',
+                background: '#1a1a1a',
+                color: '#fff',
+                confirmButtonColor: '#c0c0c0',
+                confirmButtonText: '<span style="color:#000; font-weight:bold;">Aceptar</span>'
+            });
+
+            // Limpiamos el formulario
+            document.getElementById('reservaForm').reset();
+        });
+
+        // Función para ver los datos guardados como un "Administrador"
+        function verBaseDeDatos() {
+            let bd = JSON.parse(localStorage.getItem('PuntaDePlata_BD')) || [];
+            
+            if(bd.length === 0) {
+                Swal.fire({ icon: 'info', title: 'Base de Datos Vacía', text: 'Aún no hay reservaciones.', background: '#1a1a1a', color: '#fff' });
+                return;
+            }
+
+            let htmlTabla = '<div style="text-align:left; font-size:14px; max-height:200px; overflow-y:auto;">';
+            bd.forEach(res => {
+                htmlTabla += `<div style="border-bottom:1px solid #333; padding:10px 0;">
+                    <strong>${res.nombre}</strong><br>
+                    Tel: ${res.telefono} <br>
+                    Evento: ${res.fecha}
+                </div>`;
+            });
+            htmlTabla += '</div>';
+
+            Swal.fire({
+                title: 'Registros (Base de Datos)',
+                html: htmlTabla,
+                background: '#1a1a1a',
+                color: '#fff',
+                confirmButtonColor: '#333'
+            });
+        }
     </script>
 </body>
 </html>
